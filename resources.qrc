@@ -1,0 +1,11 @@
+<RCC>
+  <qresource prefix="/assets">
+    <file>assets/marvell_logo.png</file>
+    <file>assets/fan_off.png</file>
+    <file>assets/fan_on.png</file>
+    <file>assets/pump_off.png</file>
+    <file>assets/pump_on.png</file>
+    <file>assets/lamp_off.png</file>
+    <file>assets/lamp_on.png</file>
+  </qresource>
+</RCC>

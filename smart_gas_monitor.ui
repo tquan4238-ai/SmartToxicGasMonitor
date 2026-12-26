@@ -1,0 +1,1321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>780</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1120</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>SMART TOXIC GAS &amp; VENTILATION SYSTEM — Marvell Edition</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget#centralwidget {
+    background-color: #F1F5F9;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #0F172A;
+}
+
+QFrame#frameSidebar,
+QFrame#cardCO, QFrame#cardNO2, QFrame#cardSO2, QFrame#cardO3,
+QFrame#cardFan, QFrame#cardPump, QFrame#cardLamp,
+QFrame#cardChartCO, QFrame#cardChartNO2, QFrame#cardChartO3 {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+}
+
+QFrame#cardCO { border-top: 4px solid #3B82F6; }
+QFrame#cardNO2 { border-top: 4px solid #8B5CF6; }
+QFrame#cardSO2 { border-top: 4px solid #F59E0B; }
+QFrame#cardO3  { border-top: 4px solid #10B981; }
+
+QFrame#frameInfoTime, QFrame#frameInfoConn {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+}
+
+QLabel#lblAppTitle {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: 0.4px;
+}
+
+QLabel#lblAppSubtitle {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748B;
+    letter-spacing: 0.6px;
+}
+
+QLabel#lblSectionSensors, QLabel#lblSectionControls, QLabel#lblSectionCharts {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    padding-left: 2px;
+}
+
+QLabel#lblStatusBadge {
+    background-color: #10B981;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 800;
+    border-radius: 10px;
+    padding: 12px;
+    letter-spacing: 0.8px;
+}
+
+QPushButton#btnMode {
+    background-color: #EFF6FF;
+    color: #1D4ED8;
+    border: 1.5px solid #BFDBFE;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 12px;
+}
+QPushButton#btnMode:hover {
+    background-color: #DBEAFE;
+    border-color: #93C5FD;
+}
+
+QPushButton#btnSimToggle {
+    background-color: #F8FAFC;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 10px;
+}
+QPushButton#btnSimToggle:hover {
+    background-color: #E2E8F0;
+}
+
+QLabel#lblTimeHeading, QLabel#lblConnHeading {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 0.5px;
+}
+QLabel#lblClock {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0F172A;
+}
+QLabel#lblDate {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+QLabel#lblLocation {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+}
+QLabel#lblApiStatus {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0284C7;
+}
+
+QLabel#lblCOCode, QLabel#lblNO2Code, QLabel#lblSO2Code, QLabel#lblO3Code {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0F172A;
+}
+QLabel#lblCOName, QLabel#lblNO2Name, QLabel#lblSO2Name, QLabel#lblO3Name {
+    font-size: 12px;
+    color: #64748B;
+}
+QLabel#lblCOValue, QLabel#lblNO2Value, QLabel#lblSO2Value, QLabel#lblO3Value {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0F172A;
+}
+QLabel#lblCOHint, QLabel#lblNO2Hint, QLabel#lblSO2Hint, QLabel#lblO3Hint {
+    font-size: 11px;
+    font-weight: 600;
+    color: #10B981;
+}
+
+QLabel#lblFanTitle, QLabel#lblPumpTitle, QLabel#lblLampTitle {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0F172A;
+}
+QLabel#lblPumpDesc, QLabel#lblLampDesc {
+    font-size: 11px;
+    color: #64748B;
+}
+QLabel#lblFanSpeed {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0284C7;
+    background-color: #F0F9FF;
+    border-radius: 6px;
+    padding: 3px 8px;
+}
+
+QLabel#lblChartCOTitle, QLabel#lblChartNO2Title, QLabel#lblChartO3Title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+QPushButton#btnPump, QPushButton#btnLamp {
+    background-color: #F1F5F9;
+    color: #475569;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    min-width: 96px;
+    min-height: 38px;
+    padding: 4px 14px;
+}
+QPushButton#btnPump:hover, QPushButton#btnLamp:hover {
+    background-color: #E2E8F0;
+}
+
+QSlider::groove:horizontal {
+    border: none;
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 4px;
+}
+QSlider::sub-page:horizontal {
+    background: #0EA5E9;
+    border-radius: 4px;
+}
+QSlider::handle:horizontal {
+    background: #0284C7;
+    border: 2px solid #FFFFFF;
+    width: 20px;
+    height: 20px;
+    margin: -6px 0;
+    border-radius: 10px;
+}
+QSlider::handle:horizontal:hover {
+    background: #0369A1;
+}
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="mainHorizontalLayout" stretch="0,5,5">
+    <property name="spacing">
+     <number>16</number>
+    </property>
+    <property name="leftMargin">
+     <number>18</number>
+    </property>
+    <property name="topMargin">
+     <number>16</number>
+    </property>
+    <property name="rightMargin">
+     <number>18</number>
+    </property>
+    <property name="bottomMargin">
+     <number>16</number>
+    </property>
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <item>
+     <widget class="QFrame" name="frameSidebar">
+      <property name="minimumSize">
+       <size>
+        <width>260</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>275</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="sidebarLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>16</number>
+       </property>
+       <property name="topMargin">
+        <number>18</number>
+       </property>
+       <property name="rightMargin">
+        <number>16</number>
+       </property>
+       <property name="bottomMargin">
+        <number>16</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblLogo">
+         <property name="minimumSize">
+          <size>
+           <width>180</width>
+           <height>58</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>230</width>
+           <height>64</height>
+          </size>
+         </property>
+         <property name="pixmap">
+          <pixmap resource="resources.qrc">:/assets/assets/marvell_logo.png</pixmap>
+         </property>
+         <property name="scaledContents">
+          <bool>true</bool>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblAppTitle">
+         <property name="text">
+          <string>TOXIC GAS MONITOR</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblAppSubtitle">
+         <property name="text">
+          <string>SMART VENTILATION SYSTEM</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="Line" name="lineSidebar">
+         <property name="styleSheet">
+          <string notr="true">background-color: #E2E8F0; max-height: 1px;</string>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnMode">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="toolTip">
+          <string>Nhấn để chuyển đổi giữa chế độ Thủ công (MANUAL) và Tự động (AUTO)</string>
+         </property>
+         <property name="text">
+          <string>MODE: MANUAL</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblStatusBadge">
+         <property name="text">
+          <string>SAFE</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="frameInfoTime">
+         <layout class="QVBoxLayout" name="timeLayout">
+          <property name="spacing">
+           <number>4</number>
+          </property>
+          <property name="leftMargin">
+           <number>12</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>12</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblTimeHeading">
+            <property name="text">
+             <string>THỜI GIAN HỆ THỐNG</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblClock">
+            <property name="text">
+             <string>00:00:00</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblDate">
+            <property name="text">
+             <string>--/--/----</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="frameInfoConn">
+         <layout class="QVBoxLayout" name="connLayout">
+          <property name="spacing">
+           <number>6</number>
+          </property>
+          <property name="leftMargin">
+           <number>12</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>12</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblConnHeading">
+            <property name="text">
+             <string>KHU VỰC &amp; KẾT NỐI</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblLocation">
+            <property name="text">
+             <string>Thành phố Hồ Chí Minh</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblApiStatus">
+            <property name="text">
+             <string>API: WAITING...</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sidebarSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnSimToggle">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>Chạy dữ liệu mô phỏng</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <!-- ==================== MIDDLE COLUMN ==================== -->
+    <item>
+     <widget class="QWidget" name="widgetMiddle">
+      <layout class="QVBoxLayout" name="middleLayout" stretch="0,4,0,5">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblSectionSensors">
+         <property name="text">
+          <string>CHỈ SỐ CẢM BIẾN KHÍ ĐỘC</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QGridLayout" name="sensorGridLayout">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <!-- CO Card -->
+         <item row="0" column="0">
+          <widget class="QFrame" name="cardCO">
+           <layout class="QVBoxLayout" name="layoutCO">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <property name="leftMargin">
+             <number>14</number>
+            </property>
+            <property name="topMargin">
+             <number>12</number>
+            </property>
+            <property name="rightMargin">
+             <number>14</number>
+            </property>
+            <property name="bottomMargin">
+             <number>12</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblCOCode">
+              <property name="text">
+               <string>CO</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblCOName">
+              <property name="text">
+               <string>Carbon Monoxide</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblCOValue">
+              <property name="text">
+               <string>-- µg/m³</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblCOHint">
+              <property name="text">
+               <string>Trạng thái: Chờ dữ liệu</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <!-- NO2 Card -->
+         <item row="0" column="1">
+          <widget class="QFrame" name="cardNO2">
+           <layout class="QVBoxLayout" name="layoutNO2">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <property name="leftMargin">
+             <number>14</number>
+            </property>
+            <property name="topMargin">
+             <number>12</number>
+            </property>
+            <property name="rightMargin">
+             <number>14</number>
+            </property>
+            <property name="bottomMargin">
+             <number>12</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblNO2Code">
+              <property name="text">
+               <string>NO₂</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblNO2Name">
+              <property name="text">
+               <string>Nitrogen Dioxide</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblNO2Value">
+              <property name="text">
+               <string>-- µg/m³</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblNO2Hint">
+              <property name="text">
+               <string>Trạng thái: Chờ dữ liệu</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <!-- SO2 Card -->
+         <item row="1" column="0">
+          <widget class="QFrame" name="cardSO2">
+           <layout class="QVBoxLayout" name="layoutSO2">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <property name="leftMargin">
+             <number>14</number>
+            </property>
+            <property name="topMargin">
+             <number>12</number>
+            </property>
+            <property name="rightMargin">
+             <number>14</number>
+            </property>
+            <property name="bottomMargin">
+             <number>12</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblSO2Code">
+              <property name="text">
+               <string>SO₂</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblSO2Name">
+              <property name="text">
+               <string>Sulphur Dioxide</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblSO2Value">
+              <property name="text">
+               <string>-- µg/m³</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblSO2Hint">
+              <property name="text">
+               <string>Trạng thái: Chờ dữ liệu</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <!-- O3 Card -->
+         <item row="1" column="1">
+          <widget class="QFrame" name="cardO3">
+           <layout class="QVBoxLayout" name="layoutO3">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <property name="leftMargin">
+             <number>14</number>
+            </property>
+            <property name="topMargin">
+             <number>12</number>
+            </property>
+            <property name="rightMargin">
+             <number>14</number>
+            </property>
+            <property name="bottomMargin">
+             <number>12</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblO3Code">
+              <property name="text">
+               <string>O₃</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblO3Name">
+              <property name="text">
+               <string>Ozone</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblO3Value">
+              <property name="text">
+               <string>-- µg/m³</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblO3Hint">
+              <property name="text">
+               <string>Trạng thái: Chờ dữ liệu</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblSectionControls">
+         <property name="text">
+          <string>ĐIỀU KHIỂN THIẾT BỊ THÔNG GIÓ</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="controlsLayout">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <!-- Fan Control Card -->
+         <item>
+          <widget class="QFrame" name="cardFan">
+           <layout class="QHBoxLayout" name="fanCardLayout">
+            <property name="spacing">
+             <number>14</number>
+            </property>
+            <property name="leftMargin">
+             <number>16</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>16</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblFanIcon">
+              <property name="minimumSize">
+               <size>
+                <width>56</width>
+                <height>56</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>56</width>
+                <height>56</height>
+               </size>
+              </property>
+              <property name="pixmap">
+               <pixmap resource="resources.qrc">:/assets/assets/fan_off.png</pixmap>
+              </property>
+              <property name="scaledContents">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="fanRightLayout">
+              <property name="spacing">
+               <number>6</number>
+              </property>
+              <item>
+               <layout class="QHBoxLayout" name="fanHeaderLayout">
+                <item>
+                 <widget class="QLabel" name="lblFanTitle">
+                  <property name="text">
+                   <string>Quạt hút khí độc</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="fanHeaderSpacer">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QLabel" name="lblFanSpeed">
+                  <property name="text">
+                   <string>Speed: 0 (OFF)</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QSlider" name="sliderFan">
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="minimum">
+                 <number>0</number>
+                </property>
+                <property name="maximum">
+                 <number>3</number>
+                </property>
+                <property name="pageStep">
+                 <number>1</number>
+                </property>
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="tickPosition">
+                 <enum>QSlider::TicksBelow</enum>
+                </property>
+                <property name="tickInterval">
+                 <number>1</number>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="fanTicksLayout">
+                <item>
+                 <widget class="QLabel" name="lblTick0">
+                  <property name="styleSheet">
+                   <string notr="true">font-size: 11px; color: #64748B; font-weight: 600;</string>
+                  </property>
+                  <property name="text">
+                   <string>0 (Tắt)</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="tickSpacer1">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>10</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QLabel" name="lblTick1">
+                  <property name="styleSheet">
+                   <string notr="true">font-size: 11px; color: #64748B; font-weight: 600;</string>
+                  </property>
+                  <property name="text">
+                   <string>1 (Nhẹ)</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="tickSpacer2">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>10</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QLabel" name="lblTick2">
+                  <property name="styleSheet">
+                   <string notr="true">font-size: 11px; color: #64748B; font-weight: 600;</string>
+                  </property>
+                  <property name="text">
+                   <string>2 (Vừa)</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="tickSpacer3">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>10</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QLabel" name="lblTick3">
+                  <property name="styleSheet">
+                   <string notr="true">font-size: 11px; color: #64748B; font-weight: 600;</string>
+                  </property>
+                  <property name="text">
+                   <string>3 (Mạnh)</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <!-- Pump Control Card -->
+         <item>
+          <widget class="QFrame" name="cardPump">
+           <layout class="QHBoxLayout" name="pumpCardLayout">
+            <property name="spacing">
+             <number>14</number>
+            </property>
+            <property name="leftMargin">
+             <number>16</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>16</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblPumpIcon">
+              <property name="minimumSize">
+               <size>
+                <width>56</width>
+                <height>56</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>56</width>
+                <height>56</height>
+               </size>
+              </property>
+              <property name="pixmap">
+               <pixmap resource="resources.qrc">:/assets/assets/pump_off.png</pixmap>
+              </property>
+              <property name="scaledContents">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="pumpTextLayout">
+              <property name="spacing">
+               <number>3</number>
+              </property>
+              <item>
+               <spacer name="pumpTextTopSpacer">
+                <property name="orientation">
+                 <enum>Qt::Vertical</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>8</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblPumpTitle">
+                <property name="text">
+                 <string>Bơm phun sương hấp thụ</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblPumpDesc">
+                <property name="text">
+                 <string>Phun sương trung hòa &amp; giảm nồng độ khí độc</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="pumpTextBotSpacer">
+                <property name="orientation">
+                 <enum>Qt::Vertical</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>8</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="pumpSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnPump">
+              <property name="cursor">
+               <cursorShape>PointingHandCursor</cursorShape>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+              <property name="text">
+               <string>OFF</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <!-- Warning Lamp Control Card -->
+         <item>
+          <widget class="QFrame" name="cardLamp">
+           <layout class="QHBoxLayout" name="lampCardLayout">
+            <property name="spacing">
+             <number>14</number>
+            </property>
+            <property name="leftMargin">
+             <number>16</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>16</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblLampIcon">
+              <property name="minimumSize">
+               <size>
+                <width>56</width>
+                <height>56</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>56</width>
+                <height>56</height>
+               </size>
+              </property>
+              <property name="pixmap">
+               <pixmap resource="resources.qrc">:/assets/assets/lamp_off.png</pixmap>
+              </property>
+              <property name="scaledContents">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="lampTextLayout">
+              <property name="spacing">
+               <number>3</number>
+              </property>
+              <item>
+               <spacer name="lampTextTopSpacer">
+                <property name="orientation">
+                 <enum>Qt::Vertical</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>8</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblLampTitle">
+                <property name="text">
+                 <string>Đèn cảnh báo khí độc</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblLampDesc">
+                <property name="text">
+                 <string>Phát tín hiệu cảnh báo an toàn tại chỗ</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="lampTextBotSpacer">
+                <property name="orientation">
+                 <enum>Qt::Vertical</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>8</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="lampSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnLamp">
+              <property name="cursor">
+               <cursorShape>PointingHandCursor</cursorShape>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+              <property name="text">
+               <string>OFF</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <!-- ==================== RIGHT COLUMN (CHARTS) ==================== -->
+    <item>
+     <widget class="QWidget" name="widgetCharts">
+      <layout class="QVBoxLayout" name="chartsColumnLayout" stretch="0,1,1,1">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblSectionCharts">
+         <property name="text">
+          <string>BIỂU ĐỒ THEO DÕI &amp; AI DỰ ĐOÁN</string>
+         </property>
+        </widget>
+       </item>
+       <!-- CO Chart Card -->
+       <item>
+        <widget class="QFrame" name="cardChartCO">
+         <layout class="QVBoxLayout" name="chartCOLayout">
+          <property name="spacing">
+           <number>4</number>
+          </property>
+          <property name="leftMargin">
+           <number>12</number>
+          </property>
+          <property name="topMargin">
+           <number>10</number>
+          </property>
+          <property name="rightMargin">
+           <number>12</number>
+          </property>
+          <property name="bottomMargin">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblChartCOTitle">
+            <property name="text">
+             <string>CO (µg/m³) — Biểu đồ &amp; AI Dự đoán</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="chartContainerCO" native="true">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+              <horstretch>0</horstretch>
+              <verstretch>1</verstretch>
+             </sizepolicy>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <!-- NO2 Chart Card -->
+       <item>
+        <widget class="QFrame" name="cardChartNO2">
+         <layout class="QVBoxLayout" name="chartNO2Layout">
+          <property name="spacing">
+           <number>4</number>
+          </property>
+          <property name="leftMargin">
+           <number>12</number>
+          </property>
+          <property name="topMargin">
+           <number>10</number>
+          </property>
+          <property name="rightMargin">
+           <number>12</number>
+          </property>
+          <property name="bottomMargin">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblChartNO2Title">
+            <property name="text">
+             <string>NO₂ (µg/m³) — Biểu đồ &amp; AI Dự đoán</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="chartContainerNO2" native="true">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+              <horstretch>0</horstretch>
+              <verstretch>1</verstretch>
+             </sizepolicy>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <!-- O3 Chart Card -->
+       <item>
+        <widget class="QFrame" name="cardChartO3">
+         <layout class="QVBoxLayout" name="chartO3Layout">
+          <property name="spacing">
+           <number>4</number>
+          </property>
+          <property name="leftMargin">
+           <number>12</number>
+          </property>
+          <property name="topMargin">
+           <number>10</number>
+          </property>
+          <property name="rightMargin">
+           <number>12</number>
+          </property>
+          <property name="bottomMargin">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblChartO3Title">
+            <property name="text">
+             <string>O₃ (µg/m³) — Biểu đồ &amp; AI Dự đoán</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="chartContainerO3" native="true">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+              <horstretch>0</horstretch>
+              <verstretch>1</verstretch>
+             </sizepolicy>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>
